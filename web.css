@@ -474,3 +474,18 @@ button.pos{border:1px solid var(--rule);background:rgba(251,248,242,.9);border-r
 .head.vighead .htext{flex:1;min-width:0}
 .head.vighead .vig{flex:0 0 64px;width:64px;height:64px;margin-top:6px;opacity:.9}
 @media(max-width:600px){.head.vighead .vig{flex-basis:46px;width:46px;height:46px}}
+/* ===== украшения из PDF (16.12): обмежені розміри у вебі ===== */
+.deco{display:block;max-width:100%;height:auto}
+.deco-garland{width:min(360px,80%);margin:14px auto 0}
+.deco-wreath{width:min(200px,50%);margin:12px auto 8px}
+.final .deco.dc-tl,.final .deco.dc-tr,.deco.dc-tl,.deco.dc-tr,.deco.dc-bl,.deco.dc-br{display:none}
+.finalpath{display:none}
+.head.vighead .vigimg{flex:0 0 auto;width:auto;height:90px;max-width:130px;object-fit:contain;margin-left:auto}
+.head.vighead .vigimg.vi-path,.head.vighead .vigimg.vi-branch{height:64px}
+@media(max-width:600px){.head.vighead .vigimg{height:58px;max-width:84px}.head.vighead .vigimg.vi-path,.head.vighead .vigimg.vi-branch{height:44px}}
+.sph-head.mimi{position:relative;padding-right:70px}
+.sph-mimi{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:52px;width:auto;max-width:60px;object-fit:contain}
+.smimi{height:26px;width:auto;margin-right:4px;vertical-align:middle}
+.minideco img{height:60px;width:auto}
+.halfpic svg{max-height:200px}
+.pgbody img,.pgbody svg{max-width:100%}
