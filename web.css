@@ -489,3 +489,9 @@ button.pos{border:1px solid var(--rule);background:rgba(251,248,242,.9);border-r
 .minideco img{height:60px;width:auto}
 .halfpic svg{max-height:200px}
 .pgbody img,.pgbody svg{max-width:100%}
+/* перенесення записів (16.12) */
+.movebox{margin:14px 0;padding:12px 14px 6px;border:1px solid rgba(203,165,78,.55);border-radius:14px;background:rgba(203,165,78,.08);transition:box-shadow .4s}
+.movebox h4{margin:0 0 4px;font:600 18px/1.25 var(--serif);color:var(--olive)}
+.movebox .dnote{font-size:13.5px;line-height:1.45}
+.movebox .pos2{background:var(--olive);color:#fff;border-color:var(--olive)}
+.movebox.flash{box-shadow:0 0 0 3px rgba(203,165,78,.6),0 0 24px rgba(233,205,130,.7)}
