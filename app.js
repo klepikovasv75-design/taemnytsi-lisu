@@ -216,8 +216,20 @@ document.addEventListener("click", e => {
 
 /* ---------- forecast ---------- */
 function renderForecast() {
+  const fmt = t => t.trim().replace(/—/g, "–").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x =>
+    x.length < 60 && !/[.!?…]$/.test(x) ? `<h3 class="fh">${esc(x.replace(/:$/, ""))}</h3>` : `<p>${esc(x).replace(/\n/g, "<br>")}</p>`).join("");
+  const igl = t => esc(t).replace(/@([A-Za-z0-9_.]+)/g, '<a class="ig" href="https://www.instagram.com/$1/" target="_blank" rel="noopener">@$1</a>');
   $$(".w-forecast").forEach(f => { const lang = f.closest(".lang").lang; const txt = S.fc && (S.fc[lang] || S.fc.uk || S.fc.ru);
-    f.innerHTML = txt ? esc(txt) : `<p class="ph">${esc(UI[lang].forecastPh)}</p>`; });
+    f.innerHTML = txt ? fmt(txt) : `<p class="ph">${esc(UI[lang].forecastPh)}</p>`;
+    // особиста сторінка «Обсерваторії»: підводка, назва рамки, малюнок (з зашифрованого посилання)
+    const x = S.fc && S.fc.x && S.fc.x[lang], pg = f.closest(".pgbody");
+    if (x && pg) {
+      const ins = $$(".head .intro", pg);
+      if (x.intro && ins.length) { ins.forEach((p, i) => i ? p.remove() : null); ins[0].outerHTML = x.intro.map(t => `<p class="intro">${igl(t)}</p>`).join(""); }
+      const h2 = $(".forecast h2", pg); if (x.frame && h2) h2.textContent = x.frame;
+      const wr = $(".deco-wreath", pg); if (x.witch && wr) wr.parentElement.outerHTML = '<div class="witchbox"><img src="img/decor/witch.svg" alt=""></div>';
+    }
+  });
 }
 
 /* ---------- pages & navigation ---------- */
@@ -312,7 +324,7 @@ async function openPersonal() {
     const r = await fetch(`f/${m[1]}.json`, {cache: "no-store"}); if (!r.ok) throw 0; const o = await r.json();
     const key = await crypto.subtle.importKey("raw", ub(m[2]), "AES-GCM", false, ["decrypt"]);
     const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: ub(o.iv)}, key, ub(o.ct))));
-    S.fc = {uk: d.uk || "", ru: d.ru || "", id: m[1]};
+    S.fc = {uk: d.uk || "", ru: d.ru || "", x: d.x || null, id: m[1]};
     if (d.name && !S.name) S.name = d.name;
     save(); fillFields(document); renderForecast(); setBar(); show(0);
   } catch (_) {}
