@@ -54,7 +54,7 @@ function fillFields(root) {
 }
 document.addEventListener("input", e => {
   const el = e.target; if (!el.dataset || !el.dataset.k || !el.matches("textarea, input:not([type=file])")) return;
-  if (el.dataset.k === "name") { S.name = el.value; setBar(); } else { if (el.value) S.f[el.dataset.k] = el.value; else delete S.f[el.dataset.k]; }
+  if (el.dataset.k === "name") { S.name = el.value; S.nameAuto = false; setBar(); } else { if (el.value) S.f[el.dataset.k] = el.value; else delete S.f[el.dataset.k]; }
   if (el.tagName === "TEXTAREA") grow(el);
   save();
 });
@@ -262,6 +262,7 @@ function show(i, scroll = true) {
 }
 function setLang(l) {
   S.lang = l; document.documentElement.lang = l;
+  if (S.nameAuto && S.ln && S.ln[l]) S.name = S.ln[l];   // ім'я з особистого посилання – мовою зошита
   $("#L-uk").hidden = l !== "uk"; $("#L-ru").hidden = l !== "ru";
   $$(".langs button").forEach(b => b.classList.toggle("on", b.dataset.lang === l));
   $$("[data-hl]").forEach(b => b.classList.toggle("on", b.dataset.hl === l));
@@ -324,10 +325,14 @@ async function openPersonal() {
     const r = await fetch(`f/${m[1]}.json`, {cache: "no-store"}); if (!r.ok) throw 0; const o = await r.json();
     const key = await crypto.subtle.importKey("raw", ub(m[2]), "AES-GCM", false, ["decrypt"]);
     const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: ub(o.iv)}, key, ub(o.ct))));
+    const isNew = !S.fc || S.fc.id !== m[1];
     S.fc = {uk: d.uk || "", ru: d.ru || "", x: d.x || null, id: m[1]};
-    if (d.name && !S.name) S.name = d.name;
+    // ім'я з посилання – окремо для кожної мови (name_uk / name_ru); нове посилання завжди ставить своє ім'я
+    S.ln = {uk: d.name_uk || d.name || "", ru: d.name_ru || d.name || ""};
+    const auto = !S.name || isNew || Object.values(S.ln).includes(S.name) || S.nameAuto;
+    if (auto && S.ln[S.lang]) { S.name = S.ln[S.lang]; S.nameAuto = true; }
     save(); fillFields(document); renderForecast(); setBar(); show(0);
-  } catch (_) {}
+  } catch (e) { console.warn('personal link', e); }
 }
 
 /* ---------- start ---------- */
