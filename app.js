@@ -311,7 +311,30 @@ $("#rsFile").addEventListener("change", async e => {
 $("#delBtn").onclick = () => modal("mDel");
 $("#doDel").onclick = () => { try { localStorage.removeItem(KEY); } catch(_) {} location.hash = ""; location.reload(); };
 $("#pdfBtn").onclick = () => { closeAll(); setTimeout(() => window.print(), 300); };
-document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; if (b.dataset.act === "print") $("#pdfBtn").click(); else if (b.dataset.act === "backup") { openDr(); setTimeout(() => { const m = $("#drawer .movebox"); m.scrollIntoView({block: "center"}); m.classList.add("flash"); setTimeout(() => m.classList.remove("flash"), 1600); }, 350); } });
+// особиста друкована книга (ім'я + прогноз): f/<id>.<мова>.pdf.bin, зашифрована тим самим ключем, що й посилання
+const ub64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const myPdfUrl = l => S.fc && S.fc.id && S.fc.k ? `f/${S.fc.id}.${l}.pdf.bin` : null;
+async function checkMyPdf() {
+  for (const b of $$(".sv-mine")) {
+    const l = b.closest(".lang") ? b.closest(".lang").lang : S.lang, u = myPdfUrl(l);
+    if (!u) { b.hidden = true; continue; }
+    try { const r = await fetch(u, {method: "HEAD", cache: "no-store"}); b.hidden = !r.ok; } catch (_) { b.hidden = true; }
+  }
+}
+async function getMyPdf(b) {
+  const l = b.closest(".lang") ? b.closest(".lang").lang : S.lang, old = b.textContent;
+  try {
+    b.disabled = true; b.textContent = "…";
+    const buf = new Uint8Array(await (await fetch(myPdfUrl(l), {cache: "no-store"})).arrayBuffer());
+    const key = await crypto.subtle.importKey("raw", ub64(S.fc.k), "AES-GCM", false, ["decrypt"]);
+    const pdf = await crypto.subtle.decrypt({name: "AES-GCM", iv: buf.slice(0, 12)}, key, buf.slice(12));
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([pdf], {type: "application/pdf"}));
+    a.download = (l === "ru" ? "Тайны леса" : "Таємниці лісу") + (S.name ? " – " + S.name : "") + ".pdf";
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  } catch (e) { console.warn("my pdf", e); }
+  b.disabled = false; b.textContent = old;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (!b) return; if (b.dataset.act === "mypdf") { getMyPdf(b); return; } if (b.dataset.act === "print") $("#pdfBtn").click(); else if (b.dataset.act === "backup") { openDr(); setTimeout(() => { const m = $("#drawer .movebox"); m.scrollIntoView({block: "center"}); m.classList.add("flash"); setTimeout(() => m.classList.remove("flash"), 1600); }, 350); } });
 addEventListener("beforeprint", () => {
   $$(".lang").forEach(l => l.classList.toggle("printing", l.id === "L-" + S.lang));
   $$(`#L-${S.lang} textarea`).forEach(t => { let d = t.nextElementSibling; if (!d || !d.classList.contains("pt")) { d = document.createElement("div"); d.className = "pt"; t.after(d); } d.textContent = t.value; });
@@ -326,7 +349,7 @@ async function openPersonal() {
     const key = await crypto.subtle.importKey("raw", ub(m[2]), "AES-GCM", false, ["decrypt"]);
     const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name: "AES-GCM", iv: ub(o.iv)}, key, ub(o.ct))));
     const isNew = !S.fc || S.fc.id !== m[1];
-    S.fc = {uk: d.uk || "", ru: d.ru || "", x: d.x || null, id: m[1]};
+    S.fc = {uk: d.uk || "", ru: d.ru || "", x: d.x || null, id: m[1], k: m[2]};
     // ім'я з посилання – окремо для кожної мови (name_uk / name_ru); нове посилання завжди ставить своє ім'я
     S.ln = {uk: d.name_uk || d.name || "", ru: d.name_ru || d.name || ""};
     const auto = !S.name || isNew || Object.values(S.ln).includes(S.name) || S.nameAuto;
@@ -340,7 +363,7 @@ function renderAll() { fillFields(document); renderWheels(); renderSigns(); rend
 renderAll();
 const hm = location.hash.match(/^#p(\d+)$/); if (hm) S.page = +hm[1];
 setLang(S.lang === "ru" ? "ru" : "uk");
-openPersonal();
+openPersonal().then(checkMyPdf);
 function hi() { modal("mHi"); }
 $("#hiGo").onclick = () => { S.seen = 1; save(); closeAll(); };
 $$("#mHi [data-hl]").forEach(b => b.onclick = () => { setLang(b.dataset.hl); save(); });
