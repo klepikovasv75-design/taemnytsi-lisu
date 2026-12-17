@@ -49,11 +49,19 @@ function grow(t) { if (!t.offsetParent) return; t.style.height = "auto"; const l
 function fillFields(root) {
   $$("textarea[data-k], input[data-k]", root).forEach(el => {
     const k = el.dataset.k; el.value = k === "name" ? (S.name || "") : (S.f[k] || "");
+    if (el.dataset.w != null && !S.f[k]) { const v = S.w[+el.dataset.w]; el.value = v == null ? "" : String(v); el.classList.toggle("fromw", v != null); }
     if (el.matches("textarea.ln") && !el.closest(".pr")) { const l = el.closest(".lang"); el.placeholder = UI[l ? l.lang : S.lang].write; }
   });
 }
 document.addEventListener("input", e => {
   const el = e.target; if (!el.dataset || !el.dataset.k || !el.matches("textarea, input:not([type=file])")) return;
+  if (el.dataset.w != null) {   // «Зараз (0–10)» у таблиці пов'язане з колесом: число 0–10 змінює оцінку всюди
+    const v = el.value.trim(), n = Number(v), i = +el.dataset.w;
+    if (v === "") { delete S.f[el.dataset.k]; S.w[i] = null; }
+    else if (/^\d{1,2}$/.test(v) && n <= 10) { delete S.f[el.dataset.k]; S.w[i] = n; }
+    else S.f[el.dataset.k] = el.value;
+    el.classList.remove("fromw"); save(); renderWheels(); return;
+  }
   if (el.dataset.k === "name") { S.name = el.value; S.nameAuto = false; setBar(); } else { if (el.value) S.f[el.dataset.k] = el.value; else delete S.f[el.dataset.k]; }
   if (el.tagName === "TEXTAREA") grow(el);
   save();
@@ -89,6 +97,7 @@ function renderWheels() {
       SPHERES[lang].map((s, i) => `<li><i class="dot" style="background:${COL[i]}"></i><span>${i + 1}. ${esc(s)}</span>${stepper(i)}</li>`).join("") + `</ul>`;
   });
   $$(".w-score").forEach(s => s.innerHTML = stepper(+s.dataset.s));
+  $$("input[data-w]").forEach(el => { if (el === document.activeElement || S.f[el.dataset.k]) return; const v = S.w[+el.dataset.w]; el.value = v == null ? "" : String(v); el.classList.toggle("fromw", v != null); });
 }
 document.addEventListener("click", e => {
   const svg = e.target.closest(".w-wheel svg");

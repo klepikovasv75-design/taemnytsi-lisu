@@ -524,3 +524,4 @@ a.ib.sv-dl{text-decoration:none;display:inline-flex;align-items:center;justify-c
 .nm-dl a{color:var(--gold,#B8975A);font-weight:600;text-underline-offset:3px}
 .sv-b [hidden]{display:none!important}
 .printbook .sv-b .sv-dl:first-child,.printbook .sv-mine{background:linear-gradient(#E2C47A,#B8954A);color:#1E1A12;border-color:#E2C47A;font-weight:600}
+input.w-cell.fromw{color:#B68E3A;font-weight:700}
