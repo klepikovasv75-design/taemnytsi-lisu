@@ -510,3 +510,10 @@ a.ig{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .w-name{text-align:center}
 .cover-name{flex-direction:column;align-items:center;text-align:center;gap:2px}
 .cover-name .w-name{flex:0 0 auto;width:100%}
+/* Чарівне намисто (17.12) */
+.namysto{margin:22px auto 4px;padding:16px 18px 14px;border:1px solid rgba(184,151,90,.55);border-radius:10px;background:rgba(184,151,90,.07);text-align:center;max-width:560px}
+.namysto h3{font:500 21px var(--serif);color:var(--gold,#B8975A);margin:6px 0 8px}
+.namysto p{margin:0;font-size:15.5px;line-height:1.55;text-align:left}
+.nm-svg{width:170px;height:30px;display:block;margin:0 auto}
+.nm-svg path{stroke:#B8975A;stroke-width:1.2}
+.nm-svg circle{fill:none;stroke:#B8975A;stroke-width:1.4}
