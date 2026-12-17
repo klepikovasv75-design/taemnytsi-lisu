@@ -506,3 +506,7 @@ button.pos{border:1px solid var(--rule);background:rgba(251,248,242,.9);border-r
 .witchbox{text-align:center;margin:10px 0 6px}
 .witchbox img{width:min(300px,78%);height:auto}
 a.ig{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* ім'я по центру рядка (Света 17.12) */
+.w-name{text-align:center}
+.cover-name{flex-direction:column;align-items:center;text-align:center;gap:2px}
+.cover-name .w-name{flex:0 0 auto;width:100%}
