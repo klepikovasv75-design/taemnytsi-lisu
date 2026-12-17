@@ -144,9 +144,9 @@ h2{font-size:clamp(24px,4.6vw,30px)!important;letter-spacing:.01em}
 body.cv-gold .cover .pgbody,.cover .pgbody.cv-gold{background:radial-gradient(120% 70% at 50% 45%,#3A2C1E,#141010 70%)!important}
 .cover .cover-title{z-index:2;top:3.5%}
 .cover .cover-sub,.cover .cover-small{text-shadow:0 1px 6px rgba(0,0,0,.9)}
-.cover .cover-name{z-index:3;bottom:7%}
+.cover .cover-name{z-index:3;bottom:4.5%}
 .cover .ff,.cover .mist{z-index:2}
-.cvimg{position:absolute;left:0;right:0;margin:0 auto;top:23%;height:58%;aspect-ratio:853/1280;animation:none!important;object-fit:cover;border-radius:999px 999px 8px 8px;border:2px solid #D9BC72;padding:5px;background:rgba(217,188,114,.12);box-shadow:0 0 0 1px rgba(217,188,114,.35),0 0 36px rgba(240,210,140,.45);z-index:1}
+.cvimg{position:absolute;left:0;right:0;margin:0 auto;top:22%;height:54%;aspect-ratio:853/1280;animation:none!important;object-fit:cover;border-radius:999px 999px 8px 8px;border:2px solid #D9BC72;padding:5px;background:rgba(217,188,114,.12);box-shadow:0 0 0 1px rgba(217,188,114,.35),0 0 36px rgba(240,210,140,.45);z-index:1}
 body.cv-garden .cvimg{aspect-ratio:1/1;height:auto;width:72%;border-radius:999px 999px 8px 8px}
 .cvsw{position:absolute;z-index:5;bottom:6px;left:0;right:0;justify-content:center;animation:none!important;display:flex;gap:4px}
 .cvsw button{font:500 12px var(--serif);padding:5px 9px;border-radius:12px;border:1px solid rgba(226,196,122,.7);background:rgba(18,26,23,.7);color:#EFE6CF}
@@ -154,7 +154,7 @@ body.cv-garden .cvimg{aspect-ratio:1/1;height:auto;width:72%;border-radius:999px
 @media print{.cvsw{display:none}}
 
 /* обкладинка: зірочки на ліхтариках і золотий сніг */
-.cvfx{position:absolute;left:0;right:0;margin:0 auto;top:23%;height:58%;aspect-ratio:853/1280;z-index:2;pointer-events:none;animation:none!important}
+.cvfx{position:absolute;left:0;right:0;margin:0 auto;top:22%;height:54%;aspect-ratio:853/1280;z-index:2;pointer-events:none;animation:none!important}
 .cvfx .spark{transform-origin:50% 50%;margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2)}
 .cvfx .spark svg{fill:#FFF4CC;filter:drop-shadow(0 0 5px rgba(255,215,120,1)) drop-shadow(0 0 10px rgba(255,200,90,.8))}
 .gsnow{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#FFE08A;box-shadow:0 0 6px 2px rgba(255,205,100,.85);pointer-events:none;z-index:2;animation:snow var(--d) linear infinite var(--dl)}
